@@ -1,0 +1,512 @@
+/**
+ * Vybe HNI Design System - CSS Custom Properties
+ *
+ * This file contains all design tokens from the HNI application.
+ * Import this file into your admin portal to maintain design consistency.
+ *
+ * Usage:
+ * 1. Import this CSS file in your main stylesheet or HTML
+ * 2. Use CSS variables throughout your components: var(--primary), var(--space-4), etc.
+ * 3. For dark mode, add the "dark" class to your root HTML element or a parent container
+ *
+ * Color Space: Some colors use OKLCH format for better perceptual uniformity and accessibility.
+ * Modern browsers support OKLCH natively. For older browsers, convert using oklch.com
+ */
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Core Font Size */
+  --font-size: 16px;
+  --font-family: Satoshi, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* ====== COLOR TOKENS - LIGHT MODE (DEFAULT) ====== */
+
+  /* ── Primary palette — #1C75BC ── */
+  --primary-100: #EDF5FB;
+  --primary-200: #D6EAF7;
+  --primary-300: #B9DBF0;
+  --primary-400: #8FC3E6;
+  --primary-500: #5FA6DA;
+  --primary-600: #3A8FD0;
+  --primary-700: #1C75BC;
+  --primary-800: #155A8F;
+  --primary-900: #0F3E66;
+
+  /* ── Secondary palette — #00B6BD ── */
+  --secondary-100: #ECFBFC;
+  --secondary-200: #D2F5F7;
+  --secondary-300: #AEECEF;
+  --secondary-400: #80E2E5;
+  --secondary-500: #4DD6DA;
+  --secondary-600: #26C7CD;
+  --secondary-700: #00B6BD;
+  --secondary-800: #008E93;
+  --secondary-900: #00686C;
+
+  /* ── Neutral palette ── */
+  --neutral-0:   #FFFFFF;
+  --neutral-50:  #F4F7FA;
+  --neutral-100: #EEF3F8;
+  --neutral-200: #D8E2EE;
+  --neutral-300: #A3A3A3;
+  --neutral-500: #525252;
+  --neutral-700: #333333;
+  --neutral-800: #1A1A1A;
+  --neutral-900: #0F0F0F;
+
+  /* ── Semantic colors ── */
+  --success:       #22C55E;
+  --success-light: #DCFCE7;
+  --success-dark:  #15803D;
+  --warning:       #F59E0B;
+  --warning-light: #FEF3C7;
+  --warning-dark:  #B45309;
+  --error:         #EF4444;
+  --error-light:   #FEE2E2;
+  --error-dark:    #B91C1C;
+  --info:          #1C75BC;
+
+  /* ── Shadcn / Tailwind mapped tokens ── */
+  --background:            #F4F7FA;
+  --foreground:            #0F0F0F;
+  --primary:               #1C75BC;
+  --primary-foreground:    #FFFFFF;
+  --secondary:             #00B6BD;
+  --secondary-foreground:  #FFFFFF;
+  --card:                  #FFFFFF;
+  --card-foreground:       #0F0F0F;
+  --popover:               #FFFFFF;
+  --popover-foreground:    #0F0F0F;
+  --accent:                #EDF5FB;
+  --accent-foreground:     #1C75BC;
+  --muted:                 #EEF3F8;
+  --muted-foreground:      #A0A0A0;
+  --destructive:           #EF4444;
+  --destructive-foreground:#FFFFFF;
+  --border:                #D8E2EE;
+  --input:                 transparent;
+  --input-background:      #FFFFFF;
+  --switch-background:     #A3A3A3;
+  --ring:                  #1C75BC;
+
+  /* Chart colors */
+  --chart-1: #1C75BC;
+  --chart-2: #00B6BD;
+  --chart-3: #22C55E;
+  --chart-4: #F59E0B;
+  --chart-5: #EF4444;
+
+  /* Sidebar */
+  --sidebar:                    #063D42;
+  --sidebar-foreground:         #AEECEF;
+  --sidebar-primary:            #1C75BC;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent:             #0A5560;
+  --sidebar-accent-foreground:  #1C75BC;
+  --sidebar-border:             rgba(255,255,255,0.08);
+  --sidebar-ring:               #1C75BC;
+
+  /* ====== TYPOGRAPHY TOKENS ====== */
+
+  /* Responsive Heading Font Sizes */
+  --text-h1-mobile: 2.25rem;      /* 24px */
+  --text-h1-tablet: 2.25rem;     /* 28px */
+  --text-h1-desktop: 2.25rem;       /* 32px */
+
+  --text-h2-mobile: 1.75rem;     /* 20px */
+  --text-h2-tablet: 1.75rem;    /* 22px */
+  --text-h2-desktop: 1.75rem;     /* 24px */
+
+  --text-h3-mobile: 1.125rem;    /* 18px */
+  --text-h3-tablet: 1.125rem;    /* 18px */
+  --text-h3-desktop: 1.25rem;    /* 20px */
+
+  --text-body-mobile: 1.1875rem;      /* 16px */
+  --text-body-tablet: 1.1875rem; /* 17px */
+  --text-body-desktop: 1.1875rem; /* 18px */
+
+  --text-small-mobile: 0.9375rem;   /* 14px */
+  --text-small-tablet: 0.9375rem;   /* 14px */
+  --text-small-desktop: 0.9375rem;  /* 14px */
+
+  --text-caption-mobile: 0.8125rem;  /* 12px */
+  --text-caption-tablet: 0.8125rem;  /* 12px */
+  --text-caption-desktop: 0.8125rem; /* 12px */
+
+  /* Line Heights for Typography */
+  --line-height-h1-mobile: 2.75rem;  /* 44px */
+  --line-height-h1-tablet: 2.75rem;  /* 44px */
+  --line-height-h1-desktop: 2.75rem; /* 44px */
+
+  --line-height-h2-mobile: 2.25rem;  /* 36px */
+  --line-height-h2-tablet: 2.25rem;  /* 36px */
+  --line-height-h2-desktop: 2.25rem; /* 36px */
+
+  --line-height-h3-mobile: 1.875rem; /* 30px */
+  --line-height-h3-tablet: 1.875rem; /* 30px */
+  --line-height-h3-desktop: 1.875rem;/* 30px */
+
+  --line-height-body-mobile: 1.75rem;  /* 28px */
+  --line-height-body-tablet: 1.75rem;  /* 28px */
+  --line-height-body-desktop: 1.75rem; /* 28px */
+
+  --line-height-small: 1.5rem;   /* 24px */
+  --line-height-caption: 1.25rem; /* 20px */
+
+  /* Font Weights */
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+
+  /* ====== SPACING TOKENS (8PT GRID) ====== */
+  --space-1: 0.25rem;  /* 4px */
+  --space-2: 0.5rem;   /* 8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-5: 1.25rem;  /* 20px */
+  --space-6: 1.5rem;   /* 24px */
+  --space-8: 2rem;     /* 32px */
+  --space-10: 2.5rem;  /* 40px */
+  --space-12: 3rem;    /* 48px */
+
+  /* Component-Specific Padding */
+  --padding-mobile: 1rem;    /* 16px */
+  --padding-tablet: 1.5rem;  /* 24px */
+  --padding-desktop: 2rem;   /* 32px */
+
+  /* Section Spacing */
+  --section-spacing-mobile: 1.5rem;   /* 24px */
+  --section-spacing-tablet: 2rem;     /* 32px */
+  --section-spacing-desktop: 2.5rem;  /* 40px */
+
+  /* Card Padding */
+  --card-padding-mobile: 1rem;    /* 16px */
+  --card-padding-tablet: 1.25rem; /* 20px */
+  --card-padding-desktop: 1.5rem; /* 24px */
+
+  /* ====== COMPONENT SIZING ====== */
+  --button-height-mobile: 3rem;     /* 48px */
+  --button-height-desktop: 3.25rem; /* 52px */
+  --input-height: 3rem;             /* 48px */
+
+  /* Icon Sizes */
+  --icon-size-mobile: 1.25rem;  /* 20px */
+  --icon-size-desktop: 1.5rem;  /* 24px */
+
+  /* ====== BORDER RADIUS ====== */
+  --radius: 0.5rem;                /* 8px  - inputs/buttons */
+  --radius-card: 0.75rem;          /* 12px - cards/modals */
+  --radius-button: 0.5rem;         /* 8px  - buttons */
+}
+
+/* ====== DARK MODE ====== */
+.dark {
+  --background:            #121212;
+  --foreground:            #F2F2F2;
+  --primary:               #3A8FD0;
+  --primary-foreground:    #FFFFFF;
+  --secondary:             #26C7CD;
+  --secondary-foreground:  #FFFFFF;
+  --card:                  #1E1E1E;
+  --card-foreground:       #F2F2F2;
+  --popover:               #1E1E1E;
+  --popover-foreground:    #F2F2F2;
+  --accent:                #2E2E2E;
+  --accent-foreground:     #B9DBF0;
+  --muted:                 #2A2A2A;
+  --muted-foreground:      #A0A0A0;
+  --destructive:           #EF4444;
+  --destructive-foreground:#FFFFFF;
+  --border:                rgba(255,255,255,0.10);
+  --input:                 #252525;
+  --input-background:      #252525;
+  --switch-background:     #3A3A3A;
+  --ring:                  #3A8FD0;
+  --chart-1: #3A8FD0;
+  --chart-2: #26C7CD;
+  --chart-3: #22C55E;
+  --chart-4: #F59E0B;
+  --chart-5: #EF4444;
+  --sidebar:                    #161616;
+  --sidebar-foreground:         #A0A0A0;
+  --sidebar-primary:            #3A8FD0;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent:             #2A2A2A;
+  --sidebar-accent-foreground:  #B9DBF0;
+  --sidebar-border:             rgba(255,255,255,0.08);
+  --sidebar-ring:               #3A8FD0;
+}
+
+/* ====== TAILWIND THEME INTEGRATION ====== */
+/* These mappings make the custom properties available to Tailwind utilities */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/* ====== BASE STYLES ====== */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  html {
+    font-size: var(--font-size);
+  }
+
+  /* Default Typography */
+  h1 {
+    font-size: var(--text-2xl);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  h2 {
+    font-size: var(--text-xl);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  h3 {
+    font-size: var(--text-lg);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  h4 {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  label {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  button {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  input {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-normal);
+    line-height: 1.5;
+  }
+}
+
+/* ====== UTILITY CLASSES ====== */
+@layer utilities {
+  .bg-gradient-radial {
+    background-image: radial-gradient(circle, var(--tw-gradient-stops));
+  }
+
+  .delay-500 {
+    animation-delay: 500ms;
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  /* Safe Area Insets for devices with notches */
+  .safe-area-inset-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .safe-area-inset-top {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  /* ====== RESPONSIVE TYPOGRAPHY UTILITIES ====== */
+
+  .text-h1 {
+    font-size: var(--text-h1-mobile);
+    line-height: var(--line-height-h1-mobile);
+    font-weight: var(--font-weight-medium);
+  }
+
+  @media (min-width: 768px) {
+    .text-h1 {
+      font-size: var(--text-h1-tablet);
+      line-height: var(--line-height-h1-tablet);
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .text-h1 {
+      font-size: var(--text-h1-desktop);
+      line-height: var(--line-height-h1-desktop);
+    }
+  }
+
+  .text-h2 {
+    font-size: var(--text-h2-mobile);
+    line-height: var(--line-height-h2-mobile);
+    font-weight: var(--font-weight-medium);
+  }
+
+  @media (min-width: 768px) {
+    .text-h2 {
+      font-size: var(--text-h2-tablet);
+      line-height: var(--line-height-h2-tablet);
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .text-h2 {
+      font-size: var(--text-h2-desktop);
+      line-height: var(--line-height-h2-desktop);
+    }
+  }
+
+  .text-h3 {
+    font-size: var(--text-h3-mobile);
+    line-height: var(--line-height-h3-mobile);
+    font-weight: var(--font-weight-medium);
+  }
+
+  @media (min-width: 768px) {
+    .text-h3 {
+      font-size: var(--text-h3-tablet);
+      line-height: var(--line-height-h3-tablet);
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .text-h3 {
+      font-size: var(--text-h3-desktop);
+      line-height: var(--line-height-h3-desktop);
+    }
+  }
+
+  .text-body {
+    font-size: var(--text-body-mobile);
+    line-height: var(--line-height-body-mobile);
+    font-weight: var(--font-weight-normal);
+  }
+
+  @media (min-width: 768px) {
+    .text-body {
+      font-size: var(--text-body-tablet);
+      line-height: var(--line-height-body-tablet);
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .text-body {
+      font-size: var(--text-body-desktop);
+      line-height: var(--line-height-body-desktop);
+    }
+  }
+
+  .text-small {
+    font-size: var(--text-small-mobile);
+    line-height: var(--line-height-small);
+    font-weight: var(--font-weight-normal);
+  }
+
+  .text-caption {
+    font-size: var(--text-caption-mobile);
+    line-height: var(--line-height-caption);
+    font-weight: var(--font-weight-medium);
+  }
+
+  /* ====== RESPONSIVE PADDING UTILITIES ====== */
+
+  .container-padding {
+    padding-left: var(--padding-mobile);
+    padding-right: var(--padding-mobile);
+  }
+
+  @media (min-width: 768px) {
+    .container-padding {
+      padding-left: var(--padding-tablet);
+      padding-right: var(--padding-tablet);
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .container-padding {
+      padding-left: var(--padding-desktop);
+      padding-right: var(--padding-desktop);
+    }
+  }
+
+  .card-padding {
+    padding: var(--card-padding-mobile);
+  }
+
+  @media (min-width: 768px) {
+    .card-padding {
+      padding: var(--card-padding-tablet);
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .card-padding {
+      padding: var(--card-padding-desktop);
+    }
+  }
+
+  /* ====== SECTION SPACING ====== */
+
+  .section-spacing {
+    margin-bottom: var(--section-spacing-mobile);
+  }
+
+  @media (min-width: 768px) {
+    .section-spacing {
+      margin-bottom: var(--section-spacing-tablet);
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .section-spacing {
+      margin-bottom: var(--section-spacing-desktop);
+    }
+  }
+}
